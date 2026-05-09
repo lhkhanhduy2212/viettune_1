@@ -1,0 +1,371 @@
+/* stylelint-disable */
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #171717;
+  background-color: #fff2d6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #7f1d1d transparent;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #fff2d6 !important;
+  overflow-x: hidden;
+  /* Default cursor on text (no I-beam on hover) */
+  cursor: default;
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #7f1d1d transparent;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: #fff2d6 !important;
+  cursor: default;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* No I-beam on text hover: default cursor for all elements. */
+*,
+*::before,
+*::after {
+  cursor: default;
+}
+
+/* Input and textarea: always I-beam on hover/focus, including over placeholder. */
+input,
+textarea {
+  cursor: text;
+}
+
+/* Buttons, links, and selection controls: pointer (hand) on hover. Must come after input so submit/button inputs get pointer. */
+a,
+button,
+select,
+option,
+[role='button'],
+[role='listbox'],
+[role='combobox'],
+[role='option'],
+[role='menuitem'],
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+input[type='image'] {
+  cursor: pointer;
+}
+
+/* Pointer on hover over content inside buttons, links, or selection controls — overrides * { cursor: default } on descendants. */
+a *,
+a::before,
+a::after,
+button *,
+button::before,
+button::after,
+[role='button'] *,
+[role='button']::before,
+[role='button']::after,
+select *,
+option,
+[role='listbox'] *,
+[role='combobox'] *,
+[role='option'],
+[role='menuitem'] *,
+input[type='button'] *,
+input[type='submit'] *,
+input[type='reset'] *,
+input[type='image'] * {
+  cursor: pointer;
+}
+
+/* Prefer not to disable text selection globally (accessibility). Use utility class `.no-select` where needed */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Allow text selection in input and textarea elements */
+input,
+textarea {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Custom Scrollbar - Hide default browser scrollbar and apply custom styling */
+/* For Webkit browsers (Chrome, Safari, Edge) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 5px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background: #7f1d1d;
+  border-radius: 5px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: #6b1818;
+}
+
+/* Override bg-white to use cream background */
+@layer utilities {
+  .bg-white {
+    background-color: #fff2d6 !important;
+  }
+}
+
+/* stylelint-disable at-rule-no-unknown */
+/* css-validator-disable */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-500 text-white hover:bg-secondary-600;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-50;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 border border-neutral-400 rounded-lg focus:outline-none focus:border-primary-500 placeholder:text-neutral-500;
+  }
+
+  .card {
+    @apply rounded-2xl shadow-md p-6;
+    background-color: #fff2d6;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary-100 text-secondary-800;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-secondary-100 text-secondary-800;
+  }
+
+  .badge-danger {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  /* Container - Clean solid background with subtle shadow */
+  .vt-container {
+    @apply relative overflow-hidden rounded-2xl;
+    background-color: #fff2d6;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .vt-container-bordered {
+    @apply vt-container border border-neutral-200;
+  }
+
+  /* Header/Footer container with red background */
+  .vt-header-container {
+    @apply relative overflow-hidden bg-primary-700 rounded-full;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .vt-footer-container {
+    @apply relative overflow-hidden bg-primary-700 rounded-2xl;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Section with cream accent */
+  .vt-section-accent {
+    @apply relative overflow-hidden rounded-2xl border border-neutral-200 shadow-md;
+    background-color: #fffef9;
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.1),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  /* Primary Button - Red */
+  .btn-vt-primary {
+    @apply px-6 py-3 bg-primary-600 text-white font-semibold rounded-full shadow-md;
+    @apply transition-all duration-200;
+    @apply hover:bg-primary-700 hover:shadow-lg;
+    @apply active:bg-primary-800 active:scale-[0.98];
+    @apply focus:outline-none;
+  }
+
+  /* Secondary Button - Yellow */
+  .btn-vt-secondary {
+    @apply px-6 py-3 bg-secondary-500 text-white font-semibold rounded-full shadow-md;
+    @apply transition-all duration-200;
+    @apply hover:bg-secondary-600 hover:shadow-lg;
+    @apply active:bg-secondary-700 active:scale-[0.98];
+    @apply focus:outline-none;
+  }
+
+  /* Outline Button - Red border */
+  .btn-vt-outline {
+    @apply px-6 py-3 text-primary-600 font-semibold rounded-full shadow-md;
+    background-color: #fff2d6;
+    @apply border-2 border-primary-600;
+    @apply transition-all duration-200;
+    @apply hover:bg-primary-50 hover:shadow-lg;
+    @apply active:bg-primary-100 active:scale-[0.98];
+    @apply focus:outline-none;
+  }
+
+  /* Ghost Button - For header navigation */
+  .btn-vt-ghost {
+    @apply px-4 py-2 text-white font-medium rounded-lg;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/10;
+    @apply active:bg-white/20;
+    @apply focus:outline-none;
+  }
+
+  /* Icon Button */
+  .btn-vt-icon {
+    @apply p-2.5 bg-white/10 text-white rounded-full;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/20 hover:scale-105;
+    @apply active:bg-white/30 active:scale-100;
+    @apply focus:outline-none;
+  }
+
+  /* Legacy support - map old classes to new ones */
+  .spotlight-container {
+    @apply vt-container;
+  }
+
+  .btn-liquid-glass-primary {
+    @apply btn-vt-primary;
+  }
+
+  .btn-liquid-glass-secondary {
+    @apply btn-vt-outline;
+  }
+
+  .btn-liquid-glass-close {
+    @apply px-6 py-3 bg-neutral-100 text-neutral-700 font-semibold rounded-full shadow-md;
+    @apply transition-all duration-200;
+    @apply hover:bg-primary-600 hover:text-white hover:shadow-lg;
+    @apply active:bg-primary-700 active:scale-[0.98];
+    @apply focus:outline-none;
+  }
+}
+
+/* Dialog animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* OTP step inside LoginModal — fade backdrop + scale card (~200ms); respect reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .login-otp-overlay {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .login-otp-card {
+    animation: slideUp 0.2s ease-out;
+  }
+}
+
+/* Water ripple animation for waveform reflection */
+@keyframes waterRipple {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  25% {
+    transform: translateX(1px) scaleY(1.01);
+  }
+
+  50% {
+    transform: translateX(0) scaleY(1);
+  }
+
+  75% {
+    transform: translateX(-1px) scaleY(0.99);
+  }
+}
+
+/* stylelint-enable */
